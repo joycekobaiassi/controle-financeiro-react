@@ -1,0 +1,60 @@
+import { useState } from "react";
+import Header from "./components/Header";
+import Balance from "./components/Balance";
+import TransactionForm from "./components/TransactionForm";
+import TransactionList from "./components/TransactionList";
+
+function App() {
+  const [transactions, setTransactions] = useState([]);
+
+  function addTransaction(transaction) {
+    setTransactions([...transactions, transaction]);
+  }
+
+  function removeTransaction(id) {
+    setTransactions(
+      transactions.filter((item) => item.id !== id)
+    );
+  }
+
+  const total = transactions.reduce(
+    (acc, item) => acc + item.amount,
+    0
+  );
+
+  return (
+    <div className="container mt-4">
+      <Header />
+      <Balance total={total} />
+      <TransactionForm addTransaction={addTransaction} />
+      <TransactionList
+        transactions={transactions}
+        removeTransaction={removeTransaction}
+      />
+      <p>Meu primeiro app React</p>
+    </div>
+  );
+}
+
+export default App;
+.btn-clear {
+  margin: 16px 0;
+  padding: 10px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.error {
+  color: red;
+  font-size: 14px;
+  margin: 4px 0;
+}
+.plus {
+  color: green;
+}
+
+.minus {
+  color: red;
+}
